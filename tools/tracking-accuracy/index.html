@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tracking Accuracy | reflexify.io</title>
+    <link rel="icon" type="image/png" href="../../assets/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../styles.css" />
+  </head>
+  <body>
+    <div class="bg-noise" aria-hidden="true"></div>
+    <main class="app">
+      <header class="topbar">
+        <div class="brand">
+          <a class="brand-logo-link" href="../../index.html" aria-label="reflexify.io home">
+            <img class="brand-logo" src="../../assets/reflexify_logo.png" alt="reflexify.io logo" />
+          </a>
+          <div class="brand-text">
+            <p class="eyebrow">reflexify.io</p>
+            <h1 id="brandTitle">Tracking Accuracy</h1>
+          </div>
+        </div>
+        <nav class="topnav" aria-label="Primary">
+          <a href="../../index.html" class="nav-btn">Home</a>
+          <a href="../click-speed/index.html" class="nav-btn">Click Speed</a>
+          <a href="../pointer-accuracy/index.html" class="nav-btn">Pointer Accuracy</a>
+          <a href="index.html" class="nav-btn is-active">Tracking Accuracy</a>
+          <a href="../../about.html" class="nav-btn">About</a>
+        </nav>
+      </header>
+
+      <nav class="subnav" aria-label="Tracking Accuracy Views">
+        <button id="navTestBtn" class="subnav-btn is-active" type="button">Test</button>
+        <button id="navStatsBtn" class="subnav-btn" type="button">Statistics</button>
+      </nav>
+
+      <section id="pageTest" class="page is-active">
+        <section class="layout">
+          <article class="panel interactive-panel">
+            <div class="panel-head">
+              <h2>Test Area</h2>
+              <div class="panel-actions">
+                <button id="focusModeBtn" class="btn btn-ghost panel-action-btn" type="button">Focus Mode</button>
+                <button id="abortRunBtn" class="btn btn-ghost btn-abort panel-action-btn hidden" type="button">Abort Run</button>
+              </div>
+            </div>
+            <p id="hotkeyHint" class="hint">Hotkeys: SPACE to start, ESC to abort run</p>
+            <div id="trackingArena" class="tracking-arena idle" role="region" aria-live="polite" aria-label="Tracking accuracy arena">
+              <span id="zoneTitle">Ready</span>
+              <small id="zoneSubtitle">Click here to start a run.</small>
+              <div id="trackingLayer" class="tracking-layer" aria-hidden="true">
+                <div id="trackingTarget" class="tracking-target hidden"></div>
+              </div>
+            </div>
+            <div class="session-progress">
+              <span id="timerInfo"></span>
+            </div>
+          </article>
+
+          <section id="sessionSummaryPanel" class="panel hidden">
+            <div class="stats-head">
+              <h2>Run Summary</h2>
+              <p id="sessionSummaryMeta" class="note"></p>
+            </div>
+            <div id="sessionSummaryCards" class="cards cards-compact"></div>
+          </section>
+
+          <article class="panel settings-panel">
+            <div class="panel-head">
+              <h2>Settings</h2>
+              <button id="settingsToggleBtn" class="btn btn-ghost btn-subtle" type="button" aria-expanded="true" aria-controls="settingsContent">Hide Settings</button>
+            </div>
+            <div id="settingsContent">
+              <form class="settings-grid" novalidate>
+                <div class="mode-settings-group">
+                  <p class="mode-settings-title">Run Settings</p>
+                  <label>
+                    Run Duration (s)
+                    <input id="durationInput" type="number" min="5" max="180" value="30" />
+                  </label>
+                  <label>
+                    Target Speed (px/s)
+                    <input id="speedInput" type="number" min="60" max="1200" value="320" />
+                  </label>
+                  <label>
+                    Target Size (px)
+                    <input id="sizeInput" type="number" min="20" max="140" value="60" />
+                  </label>
+                  <label>
+                    Sample Interval (ms)
+                    <input id="sampleInput" type="number" min="10" max="100" value="25" />
+                  </label>
+                </div>
+                <div class="settings-quick-row">
+                  <label class="toggle">
+                    <input id="countdownInput" type="checkbox" checked />
+                    <span>Countdown</span>
+                  </label>
+                  <label class="toggle">
+                    <input id="hotkeysInput" type="checkbox" checked />
+                    <span>Hotkeys</span>
+                  </label>
+                  <div class="sound-row">
+                    <label class="toggle">
+                      <input id="soundInput" type="checkbox" checked />
+                      <span>Sounds</span>
+                    </label>
+                    <div id="soundControls" class="hidden">
+                      <label>
+                        <div class="volume-control">
+                          <button id="volumeToggleBtn" class="volume-toggle" type="button" aria-label="Toggle volume slider" aria-expanded="false" aria-controls="volumeSliderPanel">
+                            <span class="volume-icon" aria-hidden="true">
+                              <svg viewBox="0 0 24 24" focusable="false">
+                                <path d="M3 10v4h4l5 4V6L7 10H3z"></path>
+                                <path d="M16.5 12c0-1.8-1-3.3-2.5-4.1v8.2c1.5-.8 2.5-2.3 2.5-4.1z"></path>
+                              </svg>
+                            </span>
+                          </button>
+                          <div id="volumeSliderPanel" class="volume-slider-panel">
+                            <div class="volume-slider-wrap">
+                              <input id="volumeInput" class="volume-slider" type="range" min="0" max="100" step="1" value="50" />
+                              <small id="volumeValue" class="range-value-float hidden">50%</small>
+                            </div>
+                          </div>
+                        </div>
+                      </label>
+                    </div>
+                  </div>
+                  <div class="settings-actions">
+                    <button id="resetDefaultsBtn" class="btn btn-ghost" type="button">Default Settings</button>
+                  </div>
+                </div>
+              </form>
+              <p id="settingsError" class="error" role="alert"></p>
+            </div>
+          </article>
+        </section>
+      </section>
+
+      <section id="pageStats" class="page hidden">
+        <section class="layout stats-top-layout">
+          <article class="panel stats-panel">
+            <div class="stats-head">
+              <h2>Statistics <span class="h2-subtle">All-time</span></h2>
+              <div class="stats-controls">
+                <label class="mini-toggle" for="advancedMetricsInput">
+                  <input id="advancedMetricsInput" type="checkbox" />
+                  <span>Advanced</span>
+                </label>
+              </div>
+            </div>
+            <div class="cards cards-compact" id="cards"></div>
+          </article>
+          <article class="panel">
+            <h2>Distribution (Run Avg Accuracy)</h2>
+            <canvas id="histChart" width="800" height="360" aria-label="Distribution chart"></canvas>
+          </article>
+        </section>
+
+        <section class="panel timeline-panel">
+          <div class="panel-head">
+            <h2>Run Timeline (Run Avg Accuracy)</h2>
+            <div class="scope-row timeline-controls">
+              <label for="timelineLimit">Show last</label>
+              <select id="timelineLimit">
+                <option value="100" selected>100</option>
+                <option value="500">500</option>
+                <option value="all">All</option>
+              </select>
+              <label class="mini-toggle timeline-smooth-toggle" for="smoothTrendInput">
+                <input id="smoothTrendInput" type="checkbox" checked />
+                <span>Smooth trend</span>
+              </label>
+            </div>
+          </div>
+          <canvas id="lineChart" width="1200" height="420" aria-label="Run timeline chart"></canvas>
+        </section>
+
+        <section class="panel">
+          <div class="stats-head">
+            <h2>History</h2>
+            <button id="historyToggleBtn" class="btn btn-ghost" type="button" aria-expanded="false" aria-controls="historyContent">Show History</button>
+          </div>
+          <div id="historyContent" class="history-content hidden">
+            <div class="compare-controls">
+              <label for="compareMode">Mode</label>
+              <select id="compareMode">
+                <option value="date">By Date</option>
+                <option value="session">By Run</option>
+              </select>
+            </div>
+            <div class="compare-filters">
+              <div id="compareDateWrap" class="calendar-wrap">
+                <div class="calendar-head">
+                  <button id="calendarPrevBtn" class="btn btn-ghost" type="button" aria-label="Previous month">Prev</button>
+                  <strong id="calendarMonthLabel">-</strong>
+                  <button id="calendarNextBtn" class="btn btn-ghost" type="button" aria-label="Next month">Next</button>
+                </div>
+                <div class="calendar-weekdays" aria-hidden="true">
+                  <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                </div>
+                <div id="calendarGrid" class="calendar-grid" role="grid" aria-label="Run date calendar"></div>
+              </div>
+              <label id="compareSessionWrap" class="hidden">
+                Run
+                <select id="compareSessionSelect"></select>
+              </label>
+            </div>
+            <div class="cards cards-compact" id="compareCards"></div>
+            <p id="compareMeta" class="note"></p>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="table-head">
+            <h2>Data</h2>
+            <div class="import-export">
+              <button id="exportBtn" class="btn" type="button">Export JSON</button>
+              <label class="btn file-btn" for="importInput">Import JSON</label>
+              <input id="importInput" type="file" accept="application/json" hidden />
+            </div>
+          </div>
+          <p class="note">Export or import your saved tracking runs.</p>
+          <div class="danger-zone">
+            <button id="clearDataBtn" class="btn btn-danger" type="button">Clear All Data</button>
+          </div>
+        </section>
+      </section>
+      <footer class="site-footer">© 2026 Noah Langthaler. All rights reserved.</footer>
+    </main>
+
+    <div id="confirmModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="modal-card">
+        <h3 id="confirmTitle">Clear all saved tracking data?</h3>
+        <p>This will permanently remove all tracking runs.</p>
+        <div class="modal-actions">
+          <button id="cancelClearBtn" class="btn" type="button">Cancel</button>
+          <button id="confirmClearBtn" class="btn btn-danger" type="button">Yes, clear all</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="importSuccessModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="importSuccessTitle">
+      <div class="modal-card">
+        <h3 id="importSuccessTitle">Import successful</h3>
+        <p>Your data has been loaded.</p>
+        <div class="modal-actions">
+          <button id="importSuccessCloseBtn" class="btn" type="button">OK</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="../../js/tracking-app.js"></script>
+  </body>
+</html>

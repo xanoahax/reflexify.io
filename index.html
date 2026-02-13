@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>reflexify.io</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-noise" aria-hidden="true"></div>
+    <main class="app">
+      <header class="topbar">
+        <div class="brand">
+          <a class="brand-logo-link" href="index.html" aria-label="reflexify.io home">
+            <img class="brand-logo" src="assets/reflexify_logo.png" alt="reflexify.io logo" />
+          </a>
+          <div class="brand-text">
+            <p class="eyebrow">reflexify.io</p>
+            <h1>Home</h1>
+          </div>
+        </div>
+        <nav class="topnav" aria-label="Primary">
+          <a href="index.html" class="nav-btn is-active">Home</a>
+          <a href="tools/click-speed/index.html" class="nav-btn">Click Speed</a>
+          <a href="tools/pointer-accuracy/index.html" class="nav-btn">Pointer Accuracy</a>
+          <a href="tools/tracking-accuracy/index.html" class="nav-btn">Tracking Accuracy</a>
+          <a href="about.html" class="nav-btn">About</a>
+        </nav>
+      </header>
+
+      <section class="panel home-panel">
+        <div class="home-head">
+          <h2>Tools</h2>
+          <p class="note">Choose a tool to start testing.</p>
+        </div>
+        <div class="tools-grid">
+          <a href="tools/click-speed/index.html" class="tool-card tool-card-click">
+            <strong>Click Speed</strong>
+            <span>Reaction-time tester with saved run stats.</span>
+          </a>
+          <a href="tools/pointer-accuracy/index.html" class="tool-card tool-card-pointer">
+            <strong>Pointer Accuracy</strong>
+            <span>Aim test with run-based stats and clean trend tracking.</span>
+          </a>
+          <a href="tools/tracking-accuracy/index.html" class="tool-card tool-card-tracking">
+            <strong>Tracking Accuracy</strong>
+            <span>Follow a moving target and measure tracking consistency over time.</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="panel whats-new">
+        <div class="panel-head">
+          <h2>What's New</h2>
+          <p class="note">Latest improvements across tools.</p>
+        </div>
+        <div class="whats-grid">
+          <article class="whats-card">
+            <span class="whats-date">Feb 13, 2026</span>
+            <h3>Tracking Accuracy: Steering Motion</h3>
+            <p>Target movement switched from basic bounce to smoother waypoint steering for less predictable tracking paths.</p>
+          </article>
+          <article class="whats-card">
+            <span class="whats-date">Feb 13, 2026</span>
+            <h3>Tracking Accuracy: New Tool</h3>
+            <p>New moving-target trainer with configurable speed and size, plus run-based tracking analytics.</p>
+          </article>
+          <article class="whats-card">
+            <span class="whats-date">Feb 12, 2026</span>
+            <h3>Pointer Accuracy: Grid Drill</h3>
+            <p>Timed grid drill mode with adaptive target spacing, cooldown control, and refined stats.</p>
+          </article>
+          <article class="whats-card">
+            <span class="whats-date">Feb 12, 2026</span>
+            <h3>Pointer Accuracy: Mode Colors</h3>
+            <p>Subtle mode-based accents in summaries, charts, and controls for faster visual orientation.</p>
+          </article>
+          <article class="whats-card">
+            <span class="whats-date">Feb 11, 2026</span>
+            <h3>Click Speed: Stats Update</h3>
+            <p>Best values now correctly tracked across sessions in statistics summaries.</p>
+          </article>
+          <article class="whats-card">
+            <span class="whats-date">Feb 11, 2026</span>
+            <h3>UI Consistency Pass</h3>
+            <p>Sounds are now enabled by default across all tools, with matching volume controls and consistent slider behavior.</p>
+          </article>
+        </div>
+      </section>
+      <footer class="site-footer">© 2026 Noah Langthaler. All rights reserved.</footer>
+    </main>
+  </body>
+</html>
